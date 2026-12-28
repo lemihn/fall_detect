@@ -37,7 +37,7 @@ WARMUP_S = 1.0          # toi thieu 1 giay lich su de tranh bao gia do lap frame
 STALE_S = 0.35          # mau cu hon nguong nay coi nhu "khong co nguoi"
 TRACK_TTL_S = 2.5       # xoa track neu nguoi binh thuong roi khoi khung hinh qua 2.5s
 FALL_TTL_S = 25.0       # giu track nguoi dang nga/nam bat dong tren san toi da 25s (du cho dem >10s)
-DEFAULT_TELEGRAM_TOKEN = "9047524853:AAEC9YVCLMYpnlEuQjgiVJ_ci568drEvWmo"
+DEFAULT_TELEGRAM_TOKEN = ""  # khong ghi token vao code; dat bien moi truong TELEGRAM_TOKEN
 TELEGRAM_CHATS_FILE = HERE / "telegram_chats.json"
 COLORS = {"normal": (0, 200, 0), "sit": (255, 160, 0), "lie": (255, 0, 160), "fall": (0, 0, 255)}
 
@@ -418,6 +418,8 @@ class TelegramSender:
                 print(f">>> Telegram Bot SAN SANG (da luu {len(self.chat_ids)} chat_id: {', '.join(self.chat_ids)})")
             else:
                 print(">>> Telegram Bot SAN SANG! Hay mo Telegram, tim @PhatHienNguoiNga_bot va bam Start (hoac nhan 1 tin bat ky) de tu dong dang ky nhan canh bao.")
+        else:
+            print(">>> [Telegram CANH BAO] Chua co token, se KHONG gui canh bao Telegram! Hay dat bien moi truong TELEGRAM_TOKEN roi chay lai.")
 
     def _load_saved_chats(self):
         if self.chats_file.exists():
